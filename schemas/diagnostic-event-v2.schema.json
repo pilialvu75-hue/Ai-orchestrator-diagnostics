@@ -16,7 +16,7 @@
   ],
   "properties": {
     "schema": { "const": "ai-orchestrator.diagnostics.event.v2" },
-    "producer": { "enum": ["library", "researcher", "wemuldroid"] },
+    "producer": { "enum": ["library", "researcher", "wemuldroid", "ram_sentinel"] },
     "producer_version": {
       "type": "string",
       "minLength": 1,
@@ -85,5 +85,116 @@
   "anyOf": [
     { "required": ["session"] },
     { "required": ["run"] }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "producer": {
+            "const": "ram_sentinel"
+          }
+        },
+        "required": [
+          "producer"
+        ]
+      },
+      "then": {
+        "required": [
+          "session",
+          "fields"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "run"
+              ]
+            },
+            {
+              "required": [
+                "correlation_id"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "platform": {
+            "const": "android"
+          },
+          "producer_version": {
+            "pattern": "^[0-9]{1,10}$"
+          },
+          "instance": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "session": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "timestamp": {
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:00Z$"
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "event": {
+                "const": "RAM_PRESSURE_CRITICAL"
+              },
+              "severity": {
+                "const": "critical"
+              },
+              "fields": {
+                "additionalProperties": false,
+                "required": [
+                  "free_mb",
+                  "threshold_mb"
+                ],
+                "properties": {
+                  "free_mb": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 131072
+                  },
+                  "threshold_mb": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 131072
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "event": {
+                "const": "SENTINEL_EXIT"
+              },
+              "severity": {
+                "enum": [
+                  "error",
+                  "critical"
+                ]
+              },
+              "fields": {
+                "additionalProperties": false,
+                "required": [
+                  "reason"
+                ],
+                "properties": {
+                  "reason": {
+                    "enum": [
+                      "LOW_MEMORY",
+                      "JAVA_CRASH",
+                      "NATIVE_CRASH",
+                      "ANR"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
   ]
 }

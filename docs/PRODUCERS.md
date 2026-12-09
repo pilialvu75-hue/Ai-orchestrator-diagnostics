@@ -107,3 +107,11 @@ Always distinguish producer/instance, platform, build or commit, capture session
 - The Diagnostics repository is publicly readable; publishing must require explicit opt-in, and fields must be filtered on both client and server.
 
 See [AIVEXUS Beta Access central service](https://github.com/pilialvu75-hue/Beta-access/tree/feature/wemuldroid-pilot) for the Android console and diagnostics relay, and [WEmulDroid Windows adapter](https://github.com/pilialvu75-hue/WEmulDroid/tree/feature/beta-access-pilot) for the tested application's client. Activation approvals and private admin tokens are **not** published to this repository.
+
+
+## RAM Sentinel pilot contract (not connected)
+
+- Proposed dedicated release namespace: `diagnostics-ram-sentinel-v1-<random-installation-uuid>`, archive prefix `ram-sentinel-diag-`. Never publish Sentinel events into an existing app or WEmulDroid release.
+- Only `RAM_PRESSURE_CRITICAL` on entry into a critical episode and `SENTINEL_EXIT` for an Android-confirmed exit of Sentinel itself. No continuous samples are sent; recordings remain local. Crash causes for other apps are not inferred.
+- Fields are closed by event: integer free/safety-threshold MB, or one known exit reason. Remote timestamps are UTC rounded to the minute. Instance and session identifiers are independent random UUID v4 values; no account or hardware identifiers, package names, labels, prompts, arbitrary strings, usage history or raw logs.
+- The implementation must be opt-in, use an authenticated relay, rate-limit and batch events off the sampling loop, and acknowledge only verified delivery. No GitHub token in the APK. This draft adds a validator and future namespace only; it does not deploy a relay or send any reports.
