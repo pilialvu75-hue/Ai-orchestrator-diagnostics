@@ -1,0 +1,20 @@
+name: RAM Sentinel diagnostics contract
+on:
+  pull_request:
+    paths:
+      - "schemas/diagnostic-event-v2.schema.json"
+      - "tests/test_ram_sentinel_contract.py"
+      - ".github/workflows/ram-sentinel-contract.yml"
+permissions:
+  contents: read
+jobs:
+  validator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install jsonschema==4.23.0
+      - run: python tests/test_ram_sentinel_contract.py
