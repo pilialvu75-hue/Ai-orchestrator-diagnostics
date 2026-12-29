@@ -1,0 +1,783 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pilialvu75-hue/Ai-orchestrator-diagnostics/schemas/adskill-diagnostic-report-v1.schema.json",
+  "title": "ADS Kill local technical report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "producer",
+    "platform",
+    "version",
+    "session",
+    "events"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aivexus.adskill.diagnostics.report.v1"
+    },
+    "producer": {
+      "const": "adskill"
+    },
+    "platform": {
+      "enum": [
+        "android",
+        "windows"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 22,
+      "pattern": "^[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}(?:-beta[0-9]{1,4})?(?![\\s\\S])"
+    },
+    "session": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 48,
+      "items": {
+        "$ref": "#/$defs/event"
+      },
+      "allOf": [
+        {
+          "prefixItems": [
+            {
+              "properties": {
+                "sequence": {
+                  "const": 1
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 2
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 3
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 4
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 5
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 6
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 7
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 8
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 9
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 10
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 11
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 12
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 13
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 14
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 15
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 16
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 17
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 18
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 19
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 20
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 21
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 22
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 23
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 24
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 25
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 26
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 27
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 28
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 29
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 30
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 31
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 32
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 33
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 34
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 35
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 36
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 37
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 38
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 39
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 40
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 41
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 42
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 43
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 44
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 45
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 46
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 47
+                }
+              }
+            },
+            {
+              "properties": {
+                "sequence": {
+                  "const": 48
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "platform": {
+            "const": "android"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "events": {
+            "items": {
+              "properties": {
+                "event": {
+                  "enum": [
+                    "APP_STARTED",
+                    "UPDATE_CHECK",
+                    "UPDATE_CURRENT",
+                    "UPDATE_OFFERED",
+                    "UPDATE_CHECK_UNAVAILABLE",
+                    "UPDATE_DOWNLOAD",
+                    "UPDATE_STAGED",
+                    "UPDATE_DOWNLOAD_FAILED"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "events": {
+            "items": {
+              "properties": {
+                "event": {
+                  "enum": [
+                    "HOSTS_CHECK_STARTED",
+                    "HOSTS_READ_FAILED",
+                    "HOSTS_DISABLED",
+                    "HOSTS_INCOMPLETE",
+                    "HOSTS_DNS_COMPLETED",
+                    "HOSTS_CANCELLED",
+                    "HOSTS_CHECK_FAILED"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sequence",
+        "event"
+      ],
+      "properties": {
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 48
+        },
+        "event": {
+          "enum": [
+            "APP_STARTED",
+            "UPDATE_CHECK",
+            "UPDATE_CURRENT",
+            "UPDATE_OFFERED",
+            "UPDATE_CHECK_UNAVAILABLE",
+            "UPDATE_DOWNLOAD",
+            "UPDATE_STAGED",
+            "UPDATE_DOWNLOAD_FAILED",
+            "HOSTS_CHECK_STARTED",
+            "HOSTS_READ_FAILED",
+            "HOSTS_DISABLED",
+            "HOSTS_INCOMPLETE",
+            "HOSTS_DNS_COMPLETED",
+            "HOSTS_CANCELLED",
+            "HOSTS_CHECK_FAILED"
+          ]
+        },
+        "configured": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "blocked": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "bypassed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "unavailable": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "HOSTS_INCOMPLETE"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "configured"
+            ],
+            "properties": {
+              "configured": {
+                "maximum": 3
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "blocked"
+                  ]
+                },
+                {
+                  "required": [
+                    "bypassed"
+                  ]
+                },
+                {
+                  "required": [
+                    "unavailable"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "if": {
+              "properties": {
+                "event": {
+                  "const": "HOSTS_DNS_COMPLETED"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "configured",
+                "blocked",
+                "bypassed",
+                "unavailable"
+              ],
+              "properties": {
+                "configured": {
+                  "const": 4
+                }
+              },
+              "oneOf": [
+                {
+                  "properties": {
+                    "blocked": {
+                      "const": 0
+                    },
+                    "bypassed": {
+                      "const": 0
+                    },
+                    "unavailable": {
+                      "const": 4
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "blocked": {
+                      "const": 0
+                    },
+                    "bypassed": {
+                      "const": 1
+                    },
+                    "unavailable": {
+                      "const": 3
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "blocked": {
+                      "const": 0
+                    },
+                    "bypassed": {
+                      "const": 2
+                    },
+                    "unavailable": {
+                      "const": 2
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "blocked": {
+                      "const": 0
+                    },
+                    "bypassed": {
+                      "const": 3
+                    },
+                    "unavailable": {
+                      "const": 1
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "blocked": {
+                      "const": 0
+                    },
+                    "bypassed": {
+                      "const": 4
+                    },
+                    "unavailable": {
+                      "const": 0
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "blocked": {
+                      "const": 1
+                    },
+                    "bypassed": {
+                      "const": 0
+                    },
+                    "unavailable": {
+                      "const": 3
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "blocked": {
+                      "const": 1
+                    },
+                    "bypassed": {
+                      "const": 1
+                    },
+                    "unavailable": {
+                      "const": 2
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "blocked": {
+                      "const": 1
+                    },
+                    "bypassed": {
+                      "const": 2
+                    },
+                    "unavailable": {
+                      "const": 1
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "blocked": {
+                      "const": 1
+                    },
+                    "bypassed": {
+                      "const": 3
+                    },
+                    "unavailable": {
+                      "const": 0
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "blocked": {
+                      "const": 2
+                    },
+                    "bypassed": {
+                      "const": 0
+                    },
+                    "unavailable": {
+                      "const": 2
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "blocked": {
+                      "const": 2
+                    },
+                    "bypassed": {
+                      "const": 1
+                    },
+                    "unavailable": {
+                      "const": 1
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "blocked": {
+                      "const": 2
+                    },
+                    "bypassed": {
+                      "const": 2
+                    },
+                    "unavailable": {
+                      "const": 0
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "blocked": {
+                      "const": 3
+                    },
+                    "bypassed": {
+                      "const": 0
+                    },
+                    "unavailable": {
+                      "const": 1
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "blocked": {
+                      "const": 3
+                    },
+                    "bypassed": {
+                      "const": 1
+                    },
+                    "unavailable": {
+                      "const": 0
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "blocked": {
+                      "const": 4
+                    },
+                    "bypassed": {
+                      "const": 0
+                    },
+                    "unavailable": {
+                      "const": 0
+                    }
+                  }
+                }
+              ]
+            },
+            "else": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "configured"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "blocked"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "bypassed"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "unavailable"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

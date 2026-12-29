@@ -52,3 +52,12 @@ Per ogni release vanno letti sia il campo `body` sia gli assets paginati. Usare 
 Per distinguere rapidamente le installazioni desktop, leggere l'header dell'asset app: contiene `platform=<android|windows|linux|macOS|...>`, build, installation id, device name filtrato e capture session. Gli eventi `DIAGNOSTICS_SESSION`, `LOCAL_RUNTIME_ERROR` e `WINDOWS_NATIVE_TRACE` sono progettati per consentire triage remoto senza esportare testo libero.
 
 Vedi `docs/PRODUCERS.md` per gli endpoint di pubblicazione realmente previsti e i namespace supportati.
+
+## ADS Kill — sessione tecnico-diagnostica separata
+
+Il contratto [ADS Kill report v1](schemas/adskill-diagnostic-report-v1.schema.json)
+definisce un report locale, con identificatore effimero per esportazione e una
+lista di soli eventi tecnici chiusi. Non contiene cronologia di navigazione,
+identificatori del dispositivo, URL, testo delle chat, credenziali o errori grezzi.
+L'eventuale pubblicazione in questo repository pubblico è **una fase separata**:
+non viene effettuata dall'esportazione locale e richiede consenso informato.
