@@ -107,3 +107,34 @@ Always distinguish producer/instance, platform, build or commit, capture session
 - The Diagnostics repository is publicly readable; publishing must require explicit opt-in, and fields must be filtered on both client and server.
 
 See [AIVEXUS Beta Access central service](https://github.com/pilialvu75-hue/Beta-access/tree/feature/wemuldroid-pilot) for the Android console and diagnostics relay, and [WEmulDroid Windows adapter](https://github.com/pilialvu75-hue/WEmulDroid/tree/feature/beta-access-pilot) for the tested application's client. Activation approvals and private admin tokens are **not** published to this repository.
+
+## ADS Kill — local report v1 (Android/Windows)
+
+Separate application-scoped diagnostic session; not the legacy AIO installation
+namespace or Library/Researcher v2 event protocol. No network sender is part of
+phase 1. The user previews and explicitly chooses the export destination in the
+operating system file picker. ADS Kill does not upload the report. The chosen
+document provider may itself synchronize that file.
+
+Use `schemas/adskill-diagnostic-report-v1.schema.json`. UTF-8 JSON, one object,
+1–48 events in insertion order, each with a contiguous `sequence` beginning at 1.
+No activity timestamps, stable instance identifiers, device identifiers, IPs, URLs,
+domains, history, page titles, chat content, filenames, code, raw exceptions,
+credentials, device names, build commit suffixes or arbitrary string fields.
+`session` is a fresh random v4 UUID for each explicit export preview, never a
+persisted installation ID; `version` is the canonical installed app version.
+Android exports only the existing safe fixed-event ring, not the visible local
+diagnostics snapshot. Windows exports only process-local fixed HOSTS check
+outcomes and four-domain aggregate counts; a successful DNS sample does not
+prove browser or app ad blocking. No extra collection runs on export.
+
+Possible future remote namespace: `diagnostics-adskill-v1-<platform>-<version>`
+with immutable content-addressed asset `adskill-diag-<sha256>.json`. **Not wired
+or authorized by this phase.** Any remote receiver must separately authenticate
+ADS Kill, validate schema and contiguous sequence, enforce bounded bytes/quotas,
+confirm affirmative public-disclosure consent for the exact report before
+sending, and acknowledge only a verified asset digest/size/uploaded state.
+Do not reuse AIO producer credentials, RV pilot tokens, WEmulDroid or Beta
+Access credentials. Never write another producer's release, overwrite assets,
+or infer consent to public publication from local export. No new deployment or
+cost is part of this phase.
